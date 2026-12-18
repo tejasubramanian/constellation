@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constellation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <canvas id="sky" aria-label="Graph of your notes"></canvas>
+
+  <aside class="glass panel list" id="listPanel">
+    <header class="list-head">
+      <h1>Constellation</h1>
+      <button class="btn primary" id="newBtn" type="button">New note</button>
+    </header>
+    <label class="search">
+      <input id="q" type="search" placeholder="Search notes" autocomplete="off" spellcheck="false">
+      <kbd id="kbdHint">Ctrl K</kbd>
+    </label>
+    <div class="chips" id="tagBar" role="group" aria-label="Filter by tag"></div>
+    <ul class="notes" id="notes"></ul>
+    <footer class="list-foot">
+      <div class="heat" id="heat" aria-label="Writing activity, last 14 weeks"></div>
+      <p id="stats"></p>
+    </footer>
+  </aside>
+
+  <section class="glass panel editor" id="editor" aria-label="Note editor">
+    <header class="ed-head">
+      <span class="status" id="status" role="status">Saved</span>
+      <div class="ed-actions">
+        <button class="icon-btn" id="pinBtn" type="button" title="Pin to top" aria-pressed="false">Pin</button>
+        <button class="icon-btn danger" id="delBtn" type="button">Delete</button>
+        <button class="icon-btn" id="closeBtn" type="button" title="Close editor">Close</button>
+      </div>
+    </header>
+    <input id="title" class="title" type="text" placeholder="Title" spellcheck="false" aria-label="Title">
+    <div class="banner" id="banner" hidden>
+      <span id="bannerText"></span>
+      <button class="btn small primary" id="restoreBtn" type="button">Restore this version</button>
+    </div>
+    <textarea id="body" placeholder="Write here. Link notes with [[double brackets]] and add #tags." aria-label="Note text"></textarea>
+    <div class="ed-meta">
+      <section>
+        <h2>Links to</h2>
+        <div class="chips" id="outgoing"></div>
+      </section>
+      <section>
+        <h2>Linked from</h2>
+        <div class="chips" id="backlinks"></div>
+      </section>
+      <section class="history">
+        <h2>History <span id="revLabel"></span></h2>
+        <input id="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Move through saved versions">
+      </section>
+    </div>
+  </section>
+
+  <p class="hint glass" id="hint">Drag a star to move it. Scroll to zoom.</p>
+  <div class="toast glass" id="toast" role="alert" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
